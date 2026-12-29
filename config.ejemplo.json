@@ -1,0 +1,14 @@
+{
+  "mi_nombre": "NOMBRE APELLIDO APELLIDO",
+  "impuestos": "no",
+  "cliente": "Mi Cliente",
+  "cuentas": {},
+  "carpeta_estados": "mis-datos/estados",
+  "carpeta_archivo": "mis-datos/archivo",
+  "registro_resico": "mis-datos/Registro RESICO.xlsx",
+  "puerto": 8765,
+  "mapa_centro": [19.4326, -99.1332],
+  "ciudades_banco": ["CDMX", "CIUDAD DE MEX"],
+  "tipo_por_categoria": {},
+  "personas": {}
+}

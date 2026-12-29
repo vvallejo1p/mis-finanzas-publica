@@ -1,0 +1,208 @@
+{
+ "_ayuda": "Gana la primera que coincide. patron es una expresión regular sobre el texto del banco. tipo es opcional: interno (entre tus cuentas) o inversion.",
+ "reglas": [
+  {
+   "patron": "{mi_nombre}",
+   "categoria": "Entre mis cuentas",
+   "tipo": "interno"
+  },
+  {
+   "patron": "PAGO POR TRANSFERENCIA|SU PAGO|PAGO RECIBIDO|PAGO (DE |A )?(TU |SU |LA )?TARJETA|PAGO TDC",
+   "categoria": "Pago de tarjeta",
+   "comercio": "Pago de tarjeta",
+   "tipo": "interno"
+  },
+  {
+   "patron": "CASH ?BACK|RENDIMIENTO|GANANCIA|INTERES(ES)? (A FAVOR|GANADO)",
+   "categoria": "Rendimientos y cashback",
+   "comercio": "Rendimientos"
+  },
+  {
+   "patron": "^(IVA )?INTERES|INTERES(ES)? (ORDINARIO|MORATORIO|DEL PERIODO)",
+   "categoria": "Intereses tarjeta",
+   "comercio": "Intereses"
+  },
+  {
+   "patron": "COMISION|ANUALIDAD|IVA (POR |DE )?COM",
+   "categoria": "Comisiones bancarias",
+   "comercio": "Comisiones"
+  },
+  {
+   "patron": "\\bSAT\\b|PAGO REFERENCIADO|IMPUESTOS FED",
+   "categoria": "Impuestos",
+   "comercio": "SAT"
+  },
+  {
+   "patron": "RETIRO.*CAJERO|DISPOSICION.*EFECTIVO|RETIRO (DE )?EFECTIVO",
+   "categoria": "Efectivo",
+   "comercio": "Retiro de efectivo"
+  },
+  {
+   "patron": "UBER ?\\*? ?EATS|UBREATS",
+   "categoria": "Restaurantes y comida",
+   "comercio": "Uber Eats"
+  },
+  {
+   "patron": "\\bRAPPI",
+   "categoria": "Restaurantes y comida",
+   "comercio": "Rappi"
+  },
+  {
+   "patron": "DIDI ?FOOD",
+   "categoria": "Restaurantes y comida",
+   "comercio": "DiDi Food"
+  },
+  {
+   "patron": "\\bUBER\\b|UBRPAGOS",
+   "categoria": "Transporte",
+   "comercio": "Uber"
+  },
+  {
+   "patron": "\\bDIDI\\b",
+   "categoria": "Transporte",
+   "comercio": "DiDi"
+  },
+  {
+   "patron": "GASOL|PEMEX|\\bSHELL\\b|\\bMOBIL\\b|\\bBP \\b",
+   "categoria": "Transporte",
+   "comercio": "Gasolina"
+  },
+  {
+   "patron": "\\bADO\\b|ESTRELLA ROJA|\\bETN\\b|PRIMERA PLUS",
+   "categoria": "Transporte",
+   "comercio": "Autobús"
+  },
+  {
+   "patron": "\\bOXXO\\b",
+   "categoria": "Tiendas de conveniencia",
+   "comercio": "OXXO"
+  },
+  {
+   "patron": "7 ?-?ELEVEN",
+   "categoria": "Tiendas de conveniencia",
+   "comercio": "7-Eleven"
+  },
+  {
+   "patron": "WAL ?-?MART|BODEGA AURR|SUPERAMA",
+   "categoria": "Súper y despensa",
+   "comercio": "Walmart"
+  },
+  {
+   "patron": "\\bSORIANA",
+   "categoria": "Súper y despensa",
+   "comercio": "Soriana"
+  },
+  {
+   "patron": "CHEDRAUI",
+   "categoria": "Súper y despensa",
+   "comercio": "Chedraui"
+  },
+  {
+   "patron": "\\bH ?E ?B\\b",
+   "categoria": "Súper y despensa",
+   "comercio": "HEB"
+  },
+  {
+   "patron": "\\bCOSTCO",
+   "categoria": "Súper y despensa",
+   "comercio": "Costco"
+  },
+  {
+   "patron": "LA COMER|CITY MARKET|FRESKO",
+   "categoria": "Súper y despensa",
+   "comercio": "La Comer"
+  },
+  {
+   "patron": "STARBUCKS",
+   "categoria": "Restaurantes y comida",
+   "comercio": "Starbucks"
+  },
+  {
+   "patron": "MC ?DONALD",
+   "categoria": "Restaurantes y comida",
+   "comercio": "McDonald's"
+  },
+  {
+   "patron": "DOMINO.?S|LITTLE CAESARS|\\bPIZZA|TAQUER|\\bTACOS\\b|RESTAUR|\\bREST \\b|SUSHI|CAFETER",
+   "categoria": "Restaurantes y comida"
+  },
+  {
+   "patron": "FARM(ACIA|ACIAS)?\\b|SIMILARES|BENAVIDES|DEL AHORRO",
+   "categoria": "Salud"
+  },
+  {
+   "patron": "NETFLIX",
+   "categoria": "Suscripciones digitales",
+   "comercio": "Netflix"
+  },
+  {
+   "patron": "SPOTIFY",
+   "categoria": "Suscripciones digitales",
+   "comercio": "Spotify"
+  },
+  {
+   "patron": "DISNEY",
+   "categoria": "Suscripciones digitales",
+   "comercio": "Disney+"
+  },
+  {
+   "patron": "\\bHBO|\\bMAX\\.COM",
+   "categoria": "Suscripciones digitales",
+   "comercio": "Max"
+  },
+  {
+   "patron": "YOUTUBE",
+   "categoria": "Suscripciones digitales",
+   "comercio": "YouTube"
+  },
+  {
+   "patron": "ITUNES|APPLE\\.COM",
+   "categoria": "Suscripciones digitales",
+   "comercio": "Apple"
+  },
+  {
+   "patron": "GOOGLE",
+   "categoria": "Suscripciones digitales",
+   "comercio": "Google"
+  },
+  {
+   "patron": "ANTHROPIC|CLAUDE\\.AI",
+   "categoria": "Suscripciones digitales",
+   "comercio": "Claude (Anthropic)"
+  },
+  {
+   "patron": "AMAZON|AMZN",
+   "categoria": "Compras",
+   "comercio": "Amazon"
+  },
+  {
+   "patron": "LIVERPOOL|PALACIO DE HIERRO|\\bZARA\\b|\\bSHEIN\\b|MERCADO ?LIBRE",
+   "categoria": "Compras"
+  },
+  {
+   "patron": "STEAM|PLAYSTATION|NINTENDO|\\bXBOX\\b",
+   "categoria": "Videojuegos"
+  },
+  {
+   "patron": "CINEPOLIS|CINEMEX",
+   "categoria": "Entretenimiento"
+  },
+  {
+   "patron": "\\bCFE\\b",
+   "categoria": "Servicios de casa",
+   "comercio": "CFE"
+  },
+  {
+   "patron": "TELMEX|IZZI|TOTALPLAY|MEGACABLE",
+   "categoria": "Servicios de casa"
+  },
+  {
+   "patron": "TELCEL|\\bAT&?T\\b|MOVISTAR|\\bBAIT\\b",
+   "categoria": "Servicios de casa"
+  },
+  {
+   "patron": "AEROMEX|VOLARIS|VIVAAEROBUS|VIVA AEROB|AIRBNB|BOOKING",
+   "categoria": "Viajes"
+  }
+ ]
+}

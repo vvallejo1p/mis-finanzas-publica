@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./mis-datos/**)",
+      "Edit(./mis-datos/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|NotebookEdit|Grep|Glob|Bash|SendUserFile|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/candado.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
