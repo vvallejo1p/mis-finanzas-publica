@@ -60,6 +60,10 @@
 !/docs/mapa/
 /docs/mapa/*
 !/docs/mapa/*.svg
+!/docs/mapa/en/
+/docs/mapa/en/*
+!/docs/mapa/en/*.svg
 !/docs/img/
 /docs/img/*
 !/docs/img/*.jpg
+!/docs/img/*.gif

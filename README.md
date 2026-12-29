@@ -2,13 +2,29 @@
 
 <img src="docs/mapa/portada.svg" width="100%" alt="Mis Finanzas: tu dinero es un planeta, defiéndelo">
 
-<p align="right"><b>Español</b> · <a href="README.en.md">English</a></p>
+<p align="center"><b>Español</b> · <a href="README.en.md">English</a><br><br>
+<a href="#despegue"><b>🚀 Probarla en un minuto</b></a> &nbsp;·&nbsp; <a href="#agentes"><b>🤖 Cómo la instala Claude</b></a> &nbsp;·&nbsp; <a href="#escudo"><b>🔐 Privacidad</b></a> &nbsp;·&nbsp; <a href="#motor"><b>⚙️ Cómo funciona</b></a></p>
 
 **Mis Finanzas** agarra los PDF que te manda tu banco, los lee en tu propia Mac y los convierte en un mundo que puedes defender. Si gastas de más, te atacan. Si pagas a tiempo, se encienden tus defensas. Si ahorras, conquistas planetas.
 
 Los números son de verdad, comprobados contra lo que dice cada estado de cuenta. Lo de las naves es para que sí se te antoje abrirla.
 
-**Solo para Mac** con macOS 12 o más nuevo, y pensada para bancos de México. El demo corre en cualquier lado.
+<p align="center"><img src="docs/img/batalla.gif" width="100%" alt="Un rayo cristaliza el planeta hasta que llegan los refuerzos"><br><sub>Te pasaste de un límite: el rayo quema el planeta hasta que tu pago llega como refuerzo. Así se ve la app de verdad. Todos los datos de las imágenes son inventados.</sub></p>
+
+**Solo para Mac**, y pensada para bancos de México. El demo corre en cualquier lado.
+
+## 🎬 Un paseo rápido
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/cabina.gif" alt="Una tarjeta sale de la cartera, se voltea y se abre como cabina"><br><b>Súbete a tu tarjeta.</b> Sale de la cartera, se voltea y se abre como cabina de nave.</td>
+<td width="50%"><img src="docs/img/guerra.gif" alt="Un pago confirmado destruye la nave que se acercaba"><br><b>Paga y dispara.</b> Cada pago es una nave que se acerca. Confirmas que ya pagaste y cae.</td>
+</tr>
+<tr>
+<td><img src="docs/img/barrio.gif" alt="Los negocios que visitas aparecen en una calle mes con mes"><br><b>Mira crecer tu barrio.</b> Los lugares donde gastas son una calle que cambia cada mes.</td>
+<td><img src="docs/img/meta.gif" alt="Una nave llega a su planeta y la meta se vuelve colonia"><br><b>Conquista una meta.</b> La nave solo avanza con dinero que confirmaste que apartaste.</td>
+</tr>
+</table>
 
 ## 🗺️ Escoge a dónde quieres ir
 
@@ -33,7 +49,9 @@ La app viene con instrucciones para [Claude Code](https://claude.com/claude-code
 | `/instalar` | Revisa tu Mac, te guía para configurarla y comprueba que lea tus estados |
 | `/agregar-banco` | Le enseña a leer un banco que todavía no conoce |
 
-**Y lo hace sin ver tu dinero.** Trabaja con tus PDF tapados: ve dónde está cada columna, pero las cifras le llegan como `9,999.99` y los nombres como `XXXX`. [Así funciona](#agentes).
+**Y lo hace sin ver tu dinero.** Trabaja con tus PDF tapados: ve dónde está cada columna, pero no qué dice. [Así funciona](#agentes).
+
+<p align="center"><img src="docs/mapa/tapado.svg" width="100%" alt="A la izquierda, lo que hay en tu PDF. A la derecha, lo que ve el agente: cifras como 9 y nombres como X"></p>
 
 ### Las tres leyes de este universo
 
@@ -53,7 +71,7 @@ Un vistazo y ya sabes si tu mes va en paz o en guerra.
 
 <br clear="right">
 
-<p align="center"><img src="docs/img/inicio.jpg" width="88%" alt="Un límite pasado: el rayo ya cristalizó medio continente. Todos los datos de las imágenes son inventados."><br><sub>Un límite pasado: el rayo ya cristalizó medio continente. Todos los datos de las imágenes son inventados.</sub></p>
+<p align="center"><img src="docs/img/inicio.jpg" width="88%" alt="Un límite pasado: el rayo ya cristalizó medio continente."><br><sub>Un límite pasado: el rayo ya cristalizó medio continente.</sub></p>
 
 <details>
 <summary><b>El planeta en guerra</b></summary>
@@ -89,6 +107,8 @@ Un vistazo y ya sabes si tu mes va en paz o en guerra.
 
 **Cómo lo hace.** Reacciona a tu mes: juega si vas bien, se esconde si vas pasado y espera en la parada si algo se paga hoy o mañana. De noche duerme. También puedes poner tu propia imagen, que se queda en tu navegador.
 
+<p align="center"><img src="docs/img/tizon.jpg" width="100%" alt="Tizón de huevo a adulto"></p>
+
 </details>
 
 <details>
@@ -106,6 +126,8 @@ Un vistazo y ya sabes si tu mes va en paz o en guerra.
 **Lo que ves.** Una combi recorre tus próximos siete días y se para donde hay algo que pagar.
 
 **Cómo lo hace.** Usa los mismos eventos del calendario, así las dos pantallas nunca se contradicen.
+
+<p align="center"><img src="docs/img/semana.jpg" width="88%" alt="La combi se para el viernes, día de pagar la tarjeta"></p>
 
 </details>
 
@@ -159,6 +181,8 @@ Todo tu historial, contado de nueve maneras. Escoge la que te haga más sentido.
 
 **Cómo lo hace.** La historia guarda **cuáles** movimientos la forman, no sus montos. Si algo se corrige, la historia se corrige sola. También sugiere días con tres compras o más, pero nunca las junta por su cuenta.
 
+<p align="center"><img src="docs/img/historia.jpg" width="80%" alt="Un corcho con los gastos de una fiesta unidos por un hilo rojo"></p>
+
 </details>
 
 <details>
@@ -177,7 +201,7 @@ Todo tu historial, contado de nueve maneras. Escoge la que te haga más sentido.
 
 **Cómo lo hace.** Cada giro tiene su arquitectura: taquería, farmacia, gasolinera, cine. Un negocio solo cierra si dejaste de ir en meses donde **sí** hay estados de cuenta: que falte un PDF no quiebra a nadie.
 
-<p align="center"><img src="docs/img/barrio.jpg" width="80%" alt="Tu barrio"></p>
+<p align="center"><img src="docs/img/barrio.gif" width="80%" alt="Tu barrio"></p>
 
 </details>
 
@@ -293,6 +317,8 @@ Aquí se decide el mes antes de que el mes decida por ti.
 
 **Cómo lo hace.** Tu día vale el promedio de tus últimos tres meses completos de facturas, sin impuestos, entre sus días hábiles. Es la misma medida para todos los meses, para que se puedan comparar.
 
+<p align="center"><img src="docs/img/chamba.jpg" width="80%" alt="Una tarjeta de asistencia con los días que trabajaste para pagar tus gastos"></p>
+
 </details>
 
 <details>
@@ -301,6 +327,8 @@ Aquí se decide el mes antes de que el mes decida por ti.
 **Lo que ves.** Cada meta es una nave rumbo a otro planeta. Al llegar, plantas bandera y se vuelve colonia. También hay alcancías que se llenan, una foto que se revela y un rompecabezas de 24 piezas.
 
 **Cómo lo hace.** `lo que falta ÷ los meses que quedan`. La nave **solo avanza con dinero que confirmaste que apartaste**. Tus fotos se achican, pierden la ubicación y se quedan en tu Mac.
+
+<p align="center"><img src="docs/img/meta.gif" width="80%" alt="La nave llega y la meta se vuelve colonia"></p>
 
 </details>
 
@@ -367,7 +395,7 @@ Los pagos no llegan por sorpresa: se ven venir desde treinta días antes.
 
 <br clear="right">
 
-<p align="center"><img src="docs/img/guerra.jpg" width="88%" alt="Mientras más cerca está el pago, más cerca está la nave."><br><sub>Mientras más cerca está el pago, más cerca está la nave.</sub></p>
+<p align="center"><img src="docs/img/guerra.gif" width="88%" alt="Mientras más cerca está el pago, más cerca está la nave."><br><sub>Mientras más cerca está el pago, más cerca está la nave.</sub></p>
 
 <details>
 <summary><b>Mapa de guerra</b></summary>
@@ -385,6 +413,8 @@ Los pagos no llegan por sorpresa: se ven venir desde treinta días antes.
 
 **Cómo lo hace.** Junta la fecha límite de tus tarjetas, el SAT, tus cargos fijos, tus recordatorios y tus notas.
 
+<p align="center"><img src="docs/img/calendario.jpg" width="70%" alt="Diciembre con sus pagos sellados"></p>
+
 </details>
 
 <details>
@@ -393,6 +423,8 @@ Los pagos no llegan por sorpresa: se ven venir desde treinta días antes.
 **Lo que ves.** Tus suscripciones como carteles de cine, con lo que cuestan al mes y al año.
 
 **Cómo lo hace.** Las encuentra solas: mismo comercio, monto parecido (±5%) y unos 30 días entre cobros. Avisa si una subió. Si la marcas como cancelada y te vuelven a cobrar, **te acusa al banco**.
+
+<p align="center"><img src="docs/img/cartelera.jpg" width="88%" alt="Suscripciones como carteles de cine"></p>
 
 </details>
 
@@ -410,7 +442,7 @@ Sacas una tarjeta de la cartera, se voltea y, con un botón, te subes a su nave.
 
 <br clear="right">
 
-<p align="center"><img src="docs/img/cabina.jpg" width="88%" alt="La cabina de una tarjeta de crédito. Por la ventana se ve cómo va la guerra."><br><sub>La cabina de una tarjeta de crédito. Por la ventana se ve cómo va la guerra.</sub></p>
+<p align="center"><img src="docs/img/cabina.gif" width="88%" alt="La cabina de una tarjeta de crédito. Por la ventana se ve cómo va la guerra."><br><sub>La cabina de una tarjeta de crédito. Por la ventana se ve cómo va la guerra.</sub></p>
 
 <details>
 <summary><b>La cabina</b></summary>
@@ -497,6 +529,8 @@ Hecha para quien factura en **RESICO** como persona física.
 **Lo que ves.** Cada factura es una carta.
 
 **Cómo lo hace.** El matasellos cae cuando el depósito está en el banco o cuando tú confirmas que llegó.
+
+<p align="center"><img src="docs/img/buzon.jpg" width="80%" alt="Facturas como sobres de correo aéreo; las cobradas traen matasellos"></p>
 
 </details>
 
@@ -699,10 +733,27 @@ Y nunca pide la contraseña de tu banco, porque no la necesita: trabaja con los 
 
 ### Cómo ayuda un agente sin ver tus datos
 
-Lo que lee un agente sale de tu Mac hacia la empresa que lo opera. Por eso ve esto en lugar de tu estado de cuenta:
+Lo que lee un agente sale de tu Mac hacia la empresa que lo opera. Por eso, en lugar de tu estado de cuenta, ve esto: la página, la altura y dónde empieza cada texto.
 
 ```
 p2 y0.413 | x0.07 «99-ENE-9999» | x0.21 «XXXX XXXXXX» | x0.86 «9,999.99»
+```
+
+```mermaid
+sequenceDiagram
+    participant P as 👤 Tú
+    participant A as 🤖 Agente
+    participant M as 💻 Tu Mac
+    P->>A: /agregar-banco
+    A->>M: ver_pdf.py
+    M-->>A: el acomodo, con todo tapado
+    A->>M: escribe el lector del banco
+    A->>M: probar_banco.py
+    Note over M: compara con los totales<br/>reales del PDF
+    M-->>A: falta un renglón en la página 2
+    A->>M: corrige y vuelve a probar
+    M-->>A: LISTO, todo cuadra
+    A-->>P: tu banco ya está en la app
 ```
 
 1. **`ver_pdf.py` tapa todo** y solo deja pasar palabras de una lista corta, como «saldo», «cargo» o «enero». Un nombre queda tapado aunque nadie lo haya previsto.
@@ -767,6 +818,53 @@ La página de Impuestos es solo para RESICO. Al configurarla te deja un Excel va
 - **Una cuenta de cada tipo por banco.** Dos tarjetas de crédito del mismo banco se mezclarían.
 - **PDF con contraseña:** hay que exportar una copia sin ella desde Vista Previa.
 - **Una sola moneda:** pesos.
+
+### ¿Le quieres meter mano?
+
+Las pruebas usan estados de cuenta inventados y tardan unos segundos:
+
+```bash
+python3 -m unittest discover -s pruebas -t .
+```
+
+Para cambiar cómo se ve, edita `web/index.html` con el demo prendido y recarga. [`CLAUDE.md`](CLAUDE.md) trae las reglas del proyecto, y también le sirve a una persona.
+
+### Preguntas rápidas
+
+<details>
+<summary><b>¿Cuesta algo?</b></summary>
+
+La app no: es gratis y no tiene cuentas ni anuncios. Claude Code es aparte y tiene su propio costo, pero solo lo usas para instalar o para agregar un banco. También puedes hacer las dos cosas a mano.
+
+</details>
+
+<details>
+<summary><b>¿Se conecta a mi banco?</b></summary>
+
+No. Tú bajas el PDF de la página de tu banco y ella lo lee. Por eso tampoco se actualiza sola: ves lo que diga el último estado que subiste, más lo que anotes a mano.
+
+</details>
+
+<details>
+<summary><b>¿Sirve si no soy de México?</b></summary>
+
+Los límites, las metas y el planeta sí, si le agregas tu banco. La interfaz está en español y los montos, en pesos. La página de Impuestos es solo para RESICO y se puede apagar.
+
+</details>
+
+<details>
+<summary><b>¿Y en Windows o Linux?</b></summary>
+
+Solo el demo. La lectura de los PDF usa el OCR de macOS.
+
+</details>
+
+<details>
+<summary><b>¿Cómo la borro?</b></summary>
+
+Tira la carpeta: ahí están todos tus datos. Si la usaste en el iPhone, borra también los archivos de Mis Finanzas en la carpeta de Scriptable de tu iCloud.
+
+</details>
 
 ### ¿Agregaste un banco?
 

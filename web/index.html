@@ -1989,7 +1989,7 @@ function renderFondo() {
   const sumaSaldos = lista.reduce((s, a) => s + a.saldo_final, 0);
   $("#f-saldos").innerHTML = lista.length ? `Al cierre de tus últimos estados tenías ` +
     lista.map(a => `${esc((D.cuentas[a.cuenta] || a.cuenta).replace("Santander ", ""))} ${fmt(a.saldo_final)} (${+a.fin.slice(8)} ${MESES[+a.fin.slice(5, 7) - 1]})`).join(" y ") +
-    ` = <b>${fmt(sumaSaldos)}</b>. No incluye GBM ni tu otra cuenta: suma lo que usarías en una emergencia.` : "";
+    ` = <b>${fmt(sumaSaldos)}</b>. No incluye dinero que tengas en otro lado: súmalo si lo usarías en una emergencia.` : "";
 }
 
 const fondoT = {};   // un temporizador por campo, para que uno no cancele el guardado del otro

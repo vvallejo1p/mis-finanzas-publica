@@ -3,6 +3,7 @@
 
 GitHub no deja correr JavaScript en un README, pero sí una imagen dentro de un enlace. Por eso el mapa es una sola escena
 de 1200 x 1200 cortada en nueve SVG: pegados se ven como uno, y cada pieza lleva a su sección.
+Todo sale dos veces: en español en docs/mapa/ y en inglés en docs/mapa/en/.
 """
 import math
 import random
@@ -140,22 +141,64 @@ def svg(w, h, cuerpo, titulo):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{titulo}" font-family="{LETRA}"><title>{titulo}</title>{ESTILO}<rect width="{w}" height="{h}" fill="#070b14"/>{cuerpo}</svg>'
 
 
-def main():
-    AQUI.mkdir(exist_ok=True)
+INGLES = {
+    "inicio": ("Home", "How am I doing today?"), "movimientos": ("Transactions", "Where did it go?"), "plan": ("Plan", "What do I want?"),
+    "calendario": ("Calendar", "What's coming?"), "cuentas": ("Accounts", "What do I have and owe?"), "impuestos": ("Taxes", "What do I owe the SAT?"),
+    "iphone": ("iPhone", "The same app, in your pocket"), "motor": ("Engine room", "How it does it all"), "escudo": ("Shield", "Why nobody else sees it")}
+PORTADA = {
+    "es": ("Tu dinero es un planeta. Defiéndelo.", "Lee tus estados de cuenta en tu propia Mac,", "sin pedirte jamás la clave de tu banco."),
+    "en": ("Your money is a planet. Defend it.", "Reads your bank statements on your own Mac,", "and never asks for your bank password.")}
+TAPADO = {
+    "es": ("Lo que hay en tu PDF", "Lo que ve el agente", "Se queda en tu Mac", "Ni nombres, ni comercios, ni montos"),
+    "en": ("What your PDF says", "What the agent sees", "Stays on your Mac", "No names, no merchants, no amounts")}
+MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+
+
+def tapado(lengua):
+    """El mismo estado de cuenta (inventado) antes y después de taparlo."""
+    real, visto, casa, nada = TAPADO[lengua]
+    filas = [("ANA INVENTADA SOTO", "", "XXX XXXXXXXXX XXXX", ""), ("PERIODO 01-ENE-2026 AL 31-ENE-2026", "", "PERIODO 99-ENE-9999 AL 99-ENE-9999", ""),
+             ("05-ENE  TAQUERIA LA INVENTADA", "$185.00", "99-ENE  XXXXXXXX LA XXXXXXXXX", "$999.99"), ("09-ENE  FARMACIA DEMO", "$342.50", "99-ENE  XXXXXXXX XXXX", "$999.99"),
+             ("15-ENE  NOMINA ESTUDIO DEMO", "$12,400.00", "99-ENE  NOMINA XXXXXXX XXXX", "$99,999.99"), ("SALDO FINAL", "$18,276.31", "SALDO FINAL", "$99,999.99")]
+
+    def hoja(x, titulo, pie, col, papel, tinta, marca):
+        t = (f'<text x="{x + 262}" y="46" text-anchor="middle" fill="#f4f6fb" font-size="24" font-weight="700">{titulo}</text>'
+             f'<rect x="{x}" y="68" width="524" height="262" rx="12" fill="{papel}"/><rect x="{x}" y="68" width="524" height="10" rx="5" fill="{marca}"/>')
+        for i, f in enumerate(filas):
+            y, fuerte = 112 + i * 38 + (8 if i > 1 else 0), ' font-weight="700"' if i in (0, 5) else ""
+            t += f'<text x="{x + 24}" y="{y}" fill="{tinta}" font-size="17"{fuerte} font-family="{MONO}" xml:space="preserve">{f[col]}</text>'
+            t += f'<text x="{x + 500}" y="{y}" text-anchor="end" fill="{tinta}" font-size="17"{fuerte} font-family="{MONO}">{f[col + 1]}</text>' if f[col + 1] else ""
+        return t + f'<text x="{x + 262}" y="364" text-anchor="middle" fill="#8fa0c6" font-size="18">{pie}</text>'
+    escudo_chico = ('<circle cx="600" cy="196" r="36" fill="none" stroke="#86e0a0" stroke-width="3" class="late"/><path d="M600 160l28 10v24q0 24-28 38-28-14-28-38v-24z" fill="#2f7d56"/>'
+                    '<path d="M586 196l10 10 19-21" fill="none" stroke="#eef1f6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>')
+    return svg(1200, 390, pinta(estrellas(1200, 390, 90, 11)) + hoja(30, real, casa, 0, "#f6f3ea", "#26241f", "#c8453d") + hoja(646, visto, nada, 2, "#111a2e", "#9fe8b8", "#86e0a0") + escudo_chico, f"{real} / {visto}")
+
+
+def dibuja(lengua, aqui):
+    aqui.mkdir(parents=True, exist_ok=True)
     E = estrellas(1200, 1200, 420, 7)
     ruta = "M200 165C400 60 420 270 600 165S900 60 1000 165C1190 300 1130 420 1000 565S700 470 600 565S300 660 200 565C10 640 60 860 200 965S480 860 600 965S880 1060 1000 965"
     for i, (clave, nombre, sub, dibujo) in enumerate(PIEZAS):
+        if lengua == "en":
+            nombre, sub = INGLES[clave]
         x0, y0 = i % 3 * 400, i // 3 * 400
         pie = (f'<text x="200" y="330" text-anchor="middle" fill="#f4f6fb" font-size="29" font-weight="700">{nombre}</text>'
                f'<text x="200" y="360" text-anchor="middle" fill="#a9b6d3" font-size="19">{sub}</text>')
         camino = f'<path d="{ruta}" transform="translate({-x0} {-y0})" fill="none" stroke="#46557d" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" class="ruta"/>'
-        (AQUI / f"{clave}.svg").write_text(svg(400, 400, pinta(E, x0, y0, 400, 400) + camino + dibujo() + pie, f"{nombre}: {sub}"))
+        (aqui / f"{clave}.svg").write_text(svg(400, 400, pinta(E, x0, y0, 400, 400) + camino + dibujo() + pie, f"{nombre}: {sub}"))
+    lema, a, b = PORTADA[lengua]
     P = (pinta(estrellas(1200, 430, 170, 3)) + '<circle cx="905" cy="222" r="188" fill="none" stroke="#ff8a5c" stroke-width="4" opacity=".5" class="brilla"/>' + planeta(905, 222, 168, "#5f9a55", "#24548c", 4)
          + '<path d="M1098 96L985 168" stroke="#ff8a5c" stroke-width="6" stroke-linecap="round" class="laser"/><path d="M706 330l98-42" stroke="#86e0a0" stroke-width="4" class="laser" style="animation-delay:1.1s"/><path d="M1080 356l-78-48" stroke="#ff8a5c" stroke-width="5" class="laser" style="animation-delay:1.9s"/>'
          + f'<g class="acecha">{enemigo(1130, 74, 1.3, -32)}</g><g class="acecha" style="animation-delay:-2s">{enemigo(1112, 376, 1.05, 32)}</g><g class="flota">{nave(676, 342, 1.3, -22)}</g><g class="flota" style="animation-delay:-3s">{nave(742, 92, .9, 14, "#c98f1d")}</g>'
-         + '<text x="64" y="196" fill="#f4f6fb" font-size="82" font-weight="800" letter-spacing="-2">Mis Finanzas</text><text x="68" y="248" fill="#c5d0e8" font-size="28">Tu dinero es un planeta. Defiéndelo.</text>'
-           '<text x="68" y="292" fill="#8fa0c6" font-size="21">Lee tus estados de cuenta en tu propia Mac,</text><text x="68" y="320" fill="#8fa0c6" font-size="21">sin pedirte jamás la clave de tu banco.</text>')
-    (AQUI / "portada.svg").write_text(svg(1200, 430, P, "Mis Finanzas: tu dinero es un planeta, defiéndelo"))
+         + '<text x="64" y="196" fill="#f4f6fb" font-size="82" font-weight="800" letter-spacing="-2">Mis Finanzas</text><text x="68" y="248" fill="#c5d0e8" font-size="28">'
+         + f'{lema}</text><text x="68" y="292" fill="#8fa0c6" font-size="21">{a}</text><text x="68" y="320" fill="#8fa0c6" font-size="21">{b}</text>')
+    (aqui / "portada.svg").write_text(svg(1200, 430, P, f"Mis Finanzas. {lema}"))
+    (aqui / "tapado.svg").write_text(tapado(lengua))
+
+
+def main():
+    dibuja("es", AQUI)
+    dibuja("en", AQUI / "en")
 
 
 if __name__ == "__main__":
